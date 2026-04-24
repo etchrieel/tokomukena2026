@@ -25,6 +25,7 @@ use Filament\Tables\Columns\BadgeColumn;
 class KamarResource extends Resource
 {
     protected static ?string $model = Kamar::class;
+    protected static ?string $navigationGroup = 'Masterdata';
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 

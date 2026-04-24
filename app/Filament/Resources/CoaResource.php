@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 class CoaResource extends Resource
 {
     protected static ?string $model = Coa::class;
+    protected static ?string $navigationGroup = 'Masterdata';
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 

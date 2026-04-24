@@ -47,4 +47,9 @@ class Barang extends Model
     {
         return $this->hasMany(PenjualanBarang::class, 'barang_id');
     }
+
+    public function DetailPembelian()
+    {
+        return $this->hasMany(DetailPembelian::class, 'barang_id');
+    }
 }
