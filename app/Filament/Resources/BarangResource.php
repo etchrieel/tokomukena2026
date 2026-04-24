@@ -24,6 +24,7 @@ use Filament\Tables\Columns\ImageColumn;
 class BarangResource extends Resource
 {
     protected static ?string $model = Barang::class;
+    protected static ?string $navigationGroup = 'Masterdata';
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
@@ -54,7 +55,10 @@ class BarangResource extends Resource
                       )
                 ,
                 FileUpload::make('foto')
+                    ->disk('public')
                     ->directory('foto')
+                    ->image()
+                    ->visibility('public')
                     ->required()
                 ,
                 TextInput::make('stok')
@@ -87,7 +91,9 @@ class BarangResource extends Resource
                     ->extraAttributes(['class' => 'text-right']) // Tambahkan kelas CSS untuk rata kanan
                     ->sortable()
                 ,
-                ImageColumn::make('foto'),
+                ImageColumn::make('foto')
+                    ->disk('public')
+                    ->visibility('public'),
                 TextColumn::make('stok'),
                 TextColumn::make('rating'),
             ])
@@ -95,7 +101,7 @@ class BarangResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
+                //Tables\Actions\EditAction::make(),
                 // Tables\Actions\EditAction::make(),
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
